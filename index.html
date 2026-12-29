@@ -21,7 +21,7 @@ window.BIRTHDAY_CONFIG = {
   /* 页面标题与基本称呼 */
   pageTitle: "12.31 · 一年里最后一天，也是你的生日",
   name: "77",                             // 她的称呼，会出现在封面、许愿、信封和信里
-  sender: "咕咕",                         // 你的署名（信末）
+  sender: "小猪",                         // 你的署名（信末）
   birthdayLabel: "12.31",
   autoSound: true,                       // 点「开始这一夜」时自动响起八音盒，可在右上角关掉
 
@@ -236,7 +236,7 @@ window.BIRTHDAY_CONFIG = {
     act: "第五幕",
     name: "见面",
     heading: "我一张都没拍。",
-    sub: "12 月 26 日第一次见面。她一直在拍，还给我们拍了合照。",
+    sub: "12 月 26 日第一次见面。\n她一直在拍，还给我们拍了合照。",
     photoNote: "合照在她那儿",
     photoCap: "12.26 · 摄影师 77",
     paragraphs: [
@@ -316,6 +316,10 @@ window.BIRTHDAY_CONFIG = {
   --peach:#ff9d8a;
   --rose:#ff8fa8;
   --cyan:#7be0e8;
+  --pink:#f4a8c2;
+  --lilac:#b8a8f3;
+  --mint:#9ddbc7;
+  --paper:#f7efdf;
   --line:rgba(247,236,217,.13);
   --serif:"STZhongsong","Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;
   --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
@@ -323,7 +327,7 @@ window.BIRTHDAY_CONFIG = {
   --num:"Georgia","Times New Roman",serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;color-scheme:dark;-webkit-text-size-adjust:100%}
 body{
   margin:0;min-height:100vh;overflow-x:hidden;
   color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;
@@ -626,6 +630,7 @@ body.no-webgl .hero-fallback{display:block}
 /* ───────── 第五幕 · 12.26 见面 ───────── */
 .scene-meeting{align-items:center;text-align:center}
 .scene-meeting .scene-head{margin-bottom:2px}
+.scene-meeting .scene-sub{white-space:pre-line;text-wrap:initial}
 .meeting-stage{
   flex:1;width:100%;display:flex;flex-direction:row;align-items:center;justify-content:center;
   gap:clamp(22px,4.5vw,52px);
@@ -744,7 +749,7 @@ body.no-webgl .hero-fallback{display:block}
   transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);
 }
 .letter-paper.is-visible{opacity:1;transform:none}
-.letter-paper:focus{outline:none}
+.letter-paper:focus:not(:focus-visible){outline:none}
 .letter-paper::before{content:"";position:absolute;top:-12px;left:50%;width:98px;height:24px;transform:translateX(-50%) rotate(-1.5deg);background:rgba(240,165,141,.72);clip-path:polygon(2% 8%,98% 0,100% 92%,0 100%)}
 .letter-greeting{font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem,2.4vw,1.6rem);line-height:1.6;margin:0 0 22px;overflow-wrap:anywhere}
 .letter-body p{font-family:var(--serif);font-size:clamp(1rem,1.35vw,1.1rem);line-height:2.05;letter-spacing:.01em;margin:0 0 18px;text-align:justify;text-justify:inter-ideograph}
@@ -885,6 +890,117 @@ body.no-webgl .hero-fallback{display:block}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .wish-celebrate,.finale-content,.letter-actions{animation:none !important}
 }
+
+/* ───────── 二次元游戏序章：深空观测 HUD ───────── */
+:root{
+  --ink:#f2f4ff;
+  --muted:#b6c2df;
+  --dim:#8796b8;
+  --pink:#ff73ae;
+  --lilac:#9c8cff;
+  --mint:#79e4d2;
+  --gold:#f3c069;
+  --gold-strong:#ffe1a0;
+}
+body{
+  background:
+    radial-gradient(ellipse 55% 48% at 51% 42%,rgba(93,78,205,.2),transparent 74%),
+    radial-gradient(ellipse 48% 52% at 88% 13%,rgba(55,127,177,.15),transparent 72%),
+    radial-gradient(ellipse 70% 45% at 7% 88%,rgba(121,228,210,.075),transparent 70%),
+    linear-gradient(155deg,#040611 0%,#080d20 42%,#0a1530 74%,#050814 100%);
+}
+.site-head{
+  background:linear-gradient(180deg,rgba(4,6,17,.86),rgba(5,9,23,.52));
+  border-bottom:1px solid rgba(156,140,255,.16);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.brand-date{color:#f1f0ff;text-shadow:0 0 22px rgba(156,140,255,.32)}
+.chapter-count b{color:var(--mint)}
+.chapter-tag{padding:0;border:0;border-radius:0;background:none;gap:9px;font-size:.7rem;letter-spacing:.14em}
+.chapter-tag::before{content:"";width:7px;height:7px;flex:none;border:1px solid var(--mint);border-radius:1px;transform:rotate(45deg);box-shadow:0 0 10px rgba(121,228,210,.42)}
+.chapter-tag span:first-child{color:var(--mint)}
+.scene-title,.cover-title{text-shadow:0 2px 30px rgba(156,140,255,.17)}
+.scene-title{letter-spacing:.015em}
+.btn{position:relative;border-radius:12px 12px 4px 12px;letter-spacing:.04em}
+.btn-gold{
+  color:#17152a;
+  background:linear-gradient(125deg,#ffe19d 0%,#f3c069 58%,#dfa4bd 145%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.16),0 12px 38px rgba(243,192,105,.23),0 0 32px rgba(156,140,255,.12);
+}
+.btn-gold::after{content:"";position:absolute;inset:2px;border:1px solid rgba(255,255,255,.24);border-radius:10px 10px 3px 10px;pointer-events:none}
+.btn-gold:hover{filter:brightness(1.06);box-shadow:0 0 0 1px rgba(255,255,255,.23),0 16px 44px rgba(243,192,105,.3),0 0 38px rgba(156,140,255,.18)}
+.btn-ghost{border:1px solid rgba(156,140,255,.42);background:linear-gradient(130deg,rgba(24,31,63,.78),rgba(10,17,39,.72));backdrop-filter:blur(14px)}
+.btn-ghost:hover{background:rgba(111,100,213,.22);border-color:rgba(121,228,210,.58)}
+.sound-btn{border-color:rgba(156,140,255,.34);background:rgba(8,13,31,.66)}
+.sound-btn[aria-pressed="true"]{background:#e8eaff;border-color:#e8eaff;color:#11162b}
+.cover-center{position:relative;isolation:isolate}
+.cover-center::before,.cover-center::after{content:"";position:absolute;left:50%;top:50%;border:1px solid rgba(156,140,255,.2);border-radius:50%;pointer-events:none}
+.cover-center::before{width:min(72vw,560px);aspect-ratio:1;transform:translate(-50%,-50%);box-shadow:0 0 80px rgba(93,78,205,.11),inset 0 0 80px rgba(93,78,205,.08)}
+.cover-center::after{width:min(80vw,620px);height:min(32vw,240px);transform:translate(-50%,-50%) rotate(-18deg);border-color:rgba(121,228,210,.13);border-style:dashed}
+.hero-fallback{position:relative;z-index:1}
+.pig-cover{
+  position:absolute;z-index:7;top:19%;left:clamp(22px,8vw,112px);width:clamp(62px,6.7vw,80px);height:auto;
+  pointer-events:none;filter:drop-shadow(0 0 18px rgba(156,140,255,.2));
+  animation:pigFloat 4.8s ease-in-out infinite;
+}
+@keyframes pigFloat{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-4px)}}
+.star-layout{position:relative}
+.constellation{isolation:isolate}
+.constellation::before{
+  content:"";position:absolute;left:50%;top:50%;z-index:0;width:min(78%,370px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(156,140,255,.14);border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from -5deg,rgba(156,140,255,.13) 0deg .25deg,transparent .25deg 30deg),radial-gradient(circle,rgba(30,48,87,.12),transparent 68%);
+  box-shadow:0 0 72px rgba(72,91,185,.08),inset 0 0 48px rgba(72,91,185,.07);
+}
+.constellation-lines{z-index:1}
+.star-node{z-index:2}
+.star-node.is-lit .star-core{background:#e9ffff;box-shadow:0 0 0 6px rgba(121,228,210,.12),0 0 30px 8px rgba(121,228,210,.55),0 0 54px rgba(156,140,255,.35)}
+.star-node.is-lit .star-core::after{border-color:rgba(121,228,210,.72)}
+.star-node.is-lit .star-label{color:#c7fff5;text-shadow:0 0 16px rgba(121,228,210,.52)}
+.star-panel{
+  border:1px solid rgba(156,140,255,.24);border-radius:6px 20px 6px 20px;
+  background:linear-gradient(145deg,rgba(21,31,64,.92),rgba(8,16,36,.88));
+  box-shadow:0 28px 80px rgba(0,0,0,.34),inset 0 1px 0 rgba(220,225,255,.07),0 0 40px rgba(78,78,184,.08);
+}
+.star-panel::before{background:radial-gradient(closest-side,rgba(156,140,255,.2),transparent)}
+.star-panel::after{content:"";position:absolute;left:0;top:24px;bottom:24px;width:2px;background:linear-gradient(180deg,transparent,var(--mint),var(--lilac),transparent);opacity:.65;pointer-events:none}
+.fortune-card{border:1px solid rgba(195,178,239,.42);border-radius:14px 14px 7px 14px;box-shadow:0 34px 90px rgba(0,0,0,.45),0 0 42px rgba(156,140,255,.12)}
+.fortune-card::before{inset:9px;border-color:rgba(141,116,189,.3);border-radius:7px 7px 3px 7px}
+.fortune-stamp{border-color:#bb667d;color:#a84e69}
+.tarot-face{border-radius:8px 14px 8px 14px}
+.tarot-back{
+  background:radial-gradient(circle at 50% 42%,rgba(121,228,210,.18),transparent 34%),radial-gradient(circle at 50% 35%,rgba(156,140,255,.42),transparent 52%),linear-gradient(145deg,#1a2550,#0c1633 68%,#11152d);
+  border-color:rgba(121,228,210,.48);color:#c8fff5;
+}
+.tarot-back::before{inset:8px;border-color:rgba(206,219,255,.35);border-radius:5px 10px 5px 10px}
+.tarot-back::after{background-image:radial-gradient(rgba(190,199,255,.68) .8px,transparent 1.3px);background-size:16px 16px;opacity:.2}
+.tarot-back-mark .star{color:#bdfaf0;text-shadow:0 0 22px rgba(121,228,210,.52)}
+.tarot-back-mark small{color:rgba(205,211,255,.85)}
+.polaroid{border:1px solid rgba(213,219,255,.45);border-radius:5px 5px 12px 5px;transform:rotate(-1.4deg);box-shadow:0 26px 55px rgba(0,0,0,.42),0 0 26px rgba(156,140,255,.1)}
+.polaroid::before{background:rgba(156,140,255,.66);box-shadow:0 3px 12px rgba(156,140,255,.12)}
+.polaroid-photo{background:radial-gradient(circle at 50% 31%,#304767,#101b33 74%);border-color:rgba(121,228,210,.36)}
+.cat-doodle{width:clamp(48px,6vw,60px);height:auto;filter:drop-shadow(0 0 12px rgba(121,228,210,.14))}
+.polaroid-mark{color:var(--gold-strong);text-shadow:0 0 20px rgba(243,192,105,.5)}
+.envelope{box-shadow:0 30px 60px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.35),0 0 0 1px rgba(156,140,255,.3),0 0 36px rgba(92,76,183,.12)}
+.env-seal{background:radial-gradient(circle at 36% 30%,#d07591,#a94d70 70%);box-shadow:0 6px 16px rgba(0,0,0,.25),0 0 22px rgba(255,115,174,.18),inset 0 0 0 4px rgba(255,255,255,.12)}
+.letter-paper{border:1px solid rgba(194,177,233,.36);border-radius:14px 14px 8px 14px;box-shadow:0 40px 90px rgba(0,0,0,.48),0 0 42px rgba(156,140,255,.1)}
+.letter-paper::before{width:84px;height:9px;top:-4px;transform:translateX(-50%);border-radius:999px;clip-path:none;background:linear-gradient(90deg,rgba(156,140,255,.74),rgba(121,228,210,.62))}
+.letter-sign{color:#53414a}
+.pig-paw{width:25px;height:21px;margin:3px 0 0 auto;opacity:.62}
+.ps-star{color:#a56c88}
+.ps-star:hover,.ps-star[aria-expanded="true"]{color:#874e6b;background:rgba(156,140,255,.14)}
+.hold-btn{border:1px solid rgba(156,140,255,.36);box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 34px rgba(156,140,255,.12),inset 0 0 28px rgba(121,228,210,.08)}
+.hold-progress{stroke:var(--mint);filter:drop-shadow(0 0 6px rgba(121,228,210,.65))}
+.scene-finale::before{content:"";position:absolute;z-index:0;left:50%;top:48%;width:min(76vw,620px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(156,140,255,.18);border-radius:50%;box-shadow:0 0 120px rgba(93,78,205,.12),inset 0 0 90px rgba(93,78,205,.07);pointer-events:none}
+.finale-countdown{position:relative;z-index:1}
+.finale-content{z-index:6}
+@media (max-width:760px){
+  .pig-cover{top:19%;left:20px;width:54px}
+  .cover-center::before{width:min(74vw,360px)}
+  .cover-center::after{width:84vw;height:31vw}
+  .constellation::before{width:min(88%,310px)}
+  .scene-finale::before{top:43%;width:88vw}
+}
+@media (prefers-reduced-motion:reduce){.pig-cover{animation:none !important}}
 </style>
 </head>
 <body>
@@ -926,6 +1042,21 @@ body.no-webgl .hero-fallback{display:block}
     <div class="cover-center" aria-hidden="true">
       <span class="hero-fallback" data-bind="cover.glText"></span>
     </div>
+
+    <svg class="pig-sticker pig-cover" viewBox="0 0 120 108" aria-hidden="true">
+      <ellipse cx="60" cy="57" rx="54" ry="47" fill="#eef0ff" stroke="#a99aff" stroke-width="1.5"/>
+      <path d="M34 39C22 27 23 14 31 13c8-1 15 8 18 19M86 39c12-12 11-25 3-26-8-1-15 8-18 19" fill="#ffc8d3" stroke="#965b70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M31 29c5-2 11 3 14 9M89 29c-5-2-11 3-14 9" fill="none" stroke="#e99ab0" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="60" cy="58" rx="39" ry="35" fill="#ffd5dc" stroke="#965b70" stroke-width="2.4"/>
+      <path d="M43 54q3-4 6 0M71 54q3-4 6 0" fill="none" stroke="#593e4a" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="37" cy="64" rx="7" ry="4" fill="#f1a1b5" opacity=".78"/>
+      <ellipse cx="83" cy="64" rx="7" ry="4" fill="#f1a1b5" opacity=".78"/>
+      <ellipse cx="60" cy="68" rx="18" ry="13" fill="#f39caf" stroke="#965b70" stroke-width="2"/>
+      <ellipse cx="54" cy="67" rx="2.2" ry="3.2" fill="#774656"/>
+      <ellipse cx="66" cy="67" rx="2.2" ry="3.2" fill="#774656"/>
+      <path d="M56 78q4 4 8 0" fill="none" stroke="#774656" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M16 43l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5L8 51.5l5.5-2.5zM101 20l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#e9b85d" stroke="#a87836" stroke-width=".8" stroke-linejoin="round"/>
+    </svg>
 
     <div class="cover-bottom">
       <div class="cover-copy">
@@ -1044,6 +1175,14 @@ body.no-webgl .hero-fallback{display:block}
     <div class="meeting-stage">
       <figure class="polaroid">
         <div class="polaroid-photo" aria-hidden="true">
+          <svg class="cat-doodle" viewBox="0 0 100 100">
+            <path d="M22 42 19 17l22 15q9-4 18 0l22-15-3 25q9 11 7 25c-2 17-17 25-35 25S17 84 15 67q-2-14 7-25Z" fill="#f7e7e3" stroke="#d8b7b1" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M28 37 25 24l13 9M72 37l3-13-13 9" fill="#efb8c6" stroke="#d8b7b1" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M34 56q4-5 8 0M58 56q4-5 8 0" fill="none" stroke="#59444b" stroke-width="3" stroke-linecap="round"/>
+            <path d="m47 63 3 2 3-2-3 5z" fill="#d98d9f"/>
+            <path d="M50 68q-4 6-9 1m9-1q4 6 9 1M25 65l-11-2m12 7-11 2m60-7 11-2m-12 7 11 2" fill="none" stroke="#8e7076" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M80 10q2 5 7 6-5 2-7 7-2-5-7-7 5-1 7-6Z" fill="#f1c36f"/>
+          </svg>
           <span class="polaroid-mark">✦</span>
           <span class="polaroid-note" data-bind="meeting.photoNote"></span>
         </div>
@@ -1217,6 +1356,13 @@ body.no-webgl .hero-fallback{display:block}
       <div class="letter-sign">
         <p data-bind="letter.closing" style="margin:0"></p>
         <p class="date" data-bind="letter.date"></p>
+        <svg class="pig-paw" viewBox="0 0 64 52" aria-hidden="true">
+          <ellipse cx="32" cy="35" rx="15" ry="12" fill="#e89bb2"/>
+          <ellipse cx="13" cy="20" rx="6" ry="8" transform="rotate(-22 13 20)" fill="#e89bb2"/>
+          <ellipse cx="27" cy="12" rx="6" ry="8" transform="rotate(-8 27 12)" fill="#e89bb2"/>
+          <ellipse cx="42" cy="13" rx="6" ry="8" transform="rotate(10 42 13)" fill="#e89bb2"/>
+          <ellipse cx="54" cy="22" rx="6" ry="8" transform="rotate(24 54 22)" fill="#e89bb2"/>
+        </svg>
       </div>
       <div class="ps-zone">
         <p class="ps-hint" id="psHint" data-bind="letter.psHint"></p>
