@@ -20,7 +20,7 @@
 window.BIRTHDAY_CONFIG = {
   /* 页面标题与基本称呼 */
   pageTitle: "12.31 · 一年里最后一天，也是你的生日",
-  name: "得荼",                           // 她的微信昵称（出自《茶人三部曲》）
+  name: "77",                             // 她的称呼，会出现在封面、许愿、信封和信里
   sender: "一个总被你剧透的人",             // 你的署名（信末）
   birthdayLabel: "12.31",
   autoSound: true,                       // 点「开始这一夜」时自动响起八音盒，可在右上角关掉
@@ -201,8 +201,8 @@ window.BIRTHDAY_CONFIG = {
     sub: "三张里选一张，凭第一感觉。",
     hint: "选哪张都行，都是好牌。",
     again: "再选一次",
-    nextCta: "去许愿",
-    skipCta: "直接去许愿",
+    nextCta: "继续往下",
+    skipCta: "直接往下走",
     cards: [
       {
         en: "XVIII · STAR",
@@ -231,9 +231,26 @@ window.BIRTHDAY_CONFIG = {
     ]
   },
 
-  /* 第五幕 · 许愿（按住吹蜡烛，吹灭后粒子拼出「生日快乐」） */
-  wish: {
+  /* 第五幕 · 12.26 见面（没拍照片的一天） */
+  meeting: {
     act: "第五幕",
+    name: "见面",
+    heading: "没拍照片的一天。",
+    sub: "12 月 26 日第一次见面。没拍照，就凭记忆记一下。",
+    photoNote: "没有照片",
+    photoCap: "12.26 · 下次补上",
+    paragraphs: [
+      "那天我先到了，在附近瞎逛。你坐了一个多小时地铁过来，说还有 30 分钟到的时候，我其实已经开始紧张了。",
+      "刚见到你的时候，我紧张得话都不太会讲。后来不知道什么时候就放开了，你后来说，你也看出来了。",
+      "下午你换完衣服出来，我心想：真人比聊天框里还好看。手好看，说话声音也好听，笑起来很可爱。",
+      "我们从上午待到傍晚。没拍一张照片。没关系，下次见面补。"
+    ],
+    nextCta: "去许愿"
+  },
+
+  /* 第六幕 · 许愿（按住吹蜡烛，吹灭后粒子拼出「生日快乐」） */
+  wish: {
+    act: "第六幕",
     name: "许愿",
     heading: "最后几小时，先许个愿。",
     sub: "不用告诉我。真的，说了就不灵了。",
@@ -247,9 +264,9 @@ window.BIRTHDAY_CONFIG = {
     hbdText: "生日快乐"
   },
 
-  /* 第六幕 · 信（拆信封，信纸右下角藏着小星星） */
+  /* 第七幕 · 信（拆信封，信纸右下角藏着小星星） */
   letter: {
-    act: "第六幕",
+    act: "第七幕",
     name: "信",
     heading: "零点之前，还有一封信。",
     sub: "不着急，慢慢看。",
@@ -263,19 +280,19 @@ window.BIRTHDAY_CONFIG = {
       "12 月 31 日是一年的最后一天，大家都在忙着跨年、等零点。但这一天先是你生日，再是跨年。所以还是要认真跟你说一句：生日快乐。",
       "这一年你辛苦了。最近期末周，赶论文、复习，还要补网课，听你天天说困，但该做的事一样没落下。说实话挺厉害的。",
       "新的一岁，也不用非得变得多厉害。你已经挺好的了。我其实不太爱说“加油”，比起这个，更想你轻松一点：想做什么就去做，不想做就歇会儿，不用总顾着别人。",
-      "真要说有什么愿望的话，希望你身边的人都能对你好一点。也希望明年这个时候，你还是在看喜欢的小说，遇到好笑的事会发一堆表情包，跟现在差不多就行。",
+      "真要说有什么愿望的话，希望你身边的人都能对你好一点。也希望明年这个时候，你还是在看喜欢的小说，遇到好笑的事会发一堆表情包，跟现在差不多就行。对了，希望那时候我们还能常见面。",
       "好啦，零点快到了。先祝你生日快乐，再祝你新年快乐。"
     ],
     closing: "—— {{sender}}",
     date: "2026 年 12 月 31 日",
     psHint: "信纸右下角，好像还粘着一颗小星星。",
     psLabel: "点开小星星",
-    ps: "再偷偷许一个：明年春天要是有好消息，记得分我一点。",
+    ps: "再偷偷许一个：下次见面，记得补一张照片。",
     midnightCta: "等不及了，把时间拨到零点",
     midnightHint: "或者就停在 12 月 31 日，也挺好。"
   },
 
-  /* 第七幕 · 跨年（倒计时 3-2-1，烟花，粒子拼出新年份） */
+  /* 第八幕 · 跨年（倒计时 3-2-1，烟花，粒子拼出新年份） */
   finale: {
     yearText: "2027",
     countdownLabel: "提前跨年",
@@ -377,7 +394,7 @@ main{position:relative;z-index:5}
   font-family:var(--serif);font-weight:700;letter-spacing:.03em;
   font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.24;margin:0 0 12px;color:var(--ink);text-wrap:balance;
 }
-.scene-sub{font-size:clamp(.95rem,1.3vw,1.06rem);line-height:1.9;color:var(--muted);margin:0}
+.scene-sub{font-size:clamp(.95rem,1.3vw,1.06rem);line-height:1.9;color:var(--muted);margin:0;text-wrap:balance}
 .scene.is-entering > *{animation:sceneIn .75s cubic-bezier(.2,.7,.2,1) both}
 .scene.is-entering > *:nth-child(2){animation-delay:.07s}
 .scene.is-entering > *:nth-child(3){animation-delay:.14s}
@@ -606,7 +623,41 @@ body.no-webgl .hero-fallback{display:block}
 .tarot-line{margin:0 0 8px;font-family:var(--serif);font-size:clamp(1.2rem,2.6vw,1.65rem);line-height:1.55;letter-spacing:.04em;color:var(--paper);text-wrap:balance}
 .tarot-note{margin:0;font-family:var(--hand);font-size:clamp(1rem,1.7vw,1.14rem);line-height:1.75;color:var(--gold-strong);opacity:.9}
 
-/* ───────── 第五幕 · 许愿 ───────── */
+/* ───────── 第五幕 · 12.26 见面 ───────── */
+.scene-meeting{align-items:center;text-align:center}
+.scene-meeting .scene-head{margin-bottom:2px}
+.meeting-stage{
+  flex:1;width:100%;display:flex;flex-direction:row;align-items:center;justify-content:center;
+  gap:clamp(22px,4.5vw,52px);
+}
+.polaroid{
+  position:relative;flex-shrink:0;margin:0;padding:11px 11px 15px;width:clamp(180px,22vw,226px);
+  background:#f7f1e5;border-radius:3px;transform:rotate(-2.5deg);
+  box-shadow:0 24px 50px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.25);
+}
+.polaroid::before{
+  content:"";position:absolute;top:-11px;left:50%;width:72px;height:20px;
+  transform:translateX(-50%) rotate(2deg);
+  background:rgba(240,165,141,.72);
+  border-left:1px dashed rgba(0,0,0,.12);border-right:1px dashed rgba(0,0,0,.12);
+}
+.polaroid-photo{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  width:100%;aspect-ratio:1/1;
+  background:radial-gradient(circle at 50% 34%,#21434c,#0e242c 72%);
+  border:1px solid rgba(243,192,105,.3);color:var(--gold-strong);
+}
+.polaroid-mark{font-size:1.7rem;line-height:1;text-shadow:0 0 20px rgba(243,192,105,.5)}
+.polaroid-note{font-family:var(--hand);font-size:.92rem;letter-spacing:.08em;color:rgba(247,236,217,.78)}
+.polaroid-cap{margin-top:11px;font-family:var(--hand);font-size:.93rem;line-height:1.5;color:#39443f;letter-spacing:.03em}
+.meeting-lines{max-width:470px;text-align:left}
+.meeting-lines p{
+  margin:0 0 11px;font-family:var(--serif);font-size:clamp(.98rem,1.3vw,1.07rem);
+  line-height:1.95;letter-spacing:.01em;color:#d2ddd9;
+}
+.meeting-lines p:last-child{margin-bottom:0;color:var(--paper)}
+
+/* ───────── 第六幕 · 许愿 ───────── */
 .scene-wish{align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .wish-intro .scene-head{margin-bottom:0}
 .wish-stage{display:flex;flex-direction:column;align-items:center;width:100%}
@@ -652,7 +703,7 @@ body.no-webgl .hero-fallback{display:block}
 .celebrate-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.3;letter-spacing:.03em;margin:0 0 10px}
 .celebrate-sub{font-size:clamp(.96rem,1.3vw,1.08rem);color:var(--muted);margin:0 0 24px}
 
-/* ───────── 第六幕 · 信 ───────── */
+/* ───────── 第七幕 · 信 ───────── */
 .scene-letter{align-items:center;text-align:center}
 .letter-head{width:100%}
 .letter-head .scene-head{margin-bottom:8px}
@@ -711,7 +762,7 @@ body.no-webgl .hero-fallback{display:block}
 .letter-actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:30px;animation:btnReveal .6s cubic-bezier(.2,.7,.2,1) both}
 .letter-hint{margin:0;font-size:.82rem;letter-spacing:.04em;color:var(--dim)}
 
-/* ───────── 第七幕 · 跨年 ───────── */
+/* ───────── 第八幕 · 跨年 ───────── */
 .scene-finale{align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .finale-countdown{display:flex;flex-direction:column;align-items:center;gap:10px;animation:sceneIn .6s ease both}
 .fc-label{font-family:var(--serif);font-size:.92rem;letter-spacing:.24em;color:var(--gold);margin:0}
@@ -792,6 +843,15 @@ body.no-webgl .hero-fallback{display:block}
   .tarot-en{font-size:.48rem;letter-spacing:.02em}
   .tarot-name{font-size:1.05rem}
   .tarot-keyword{font-size:.84rem}
+  .scene-meeting .scene-head{margin-bottom:0}
+  .meeting-stage{flex-direction:column;gap:16px}
+  .polaroid{width:170px;padding:9px 9px 12px;transform:rotate(-2deg)}
+  .polaroid::before{width:56px;height:16px;top:-9px}
+  .polaroid-mark{font-size:1.4rem}
+  .polaroid-note{font-size:.82rem}
+  .polaroid-cap{margin-top:8px;font-size:.86rem}
+  .meeting-lines{max-width:100%;padding:0 2px}
+  .meeting-lines p{font-size:.95rem;line-height:1.85;margin-bottom:9px}
   .scene-wish .scene-title{font-size:clamp(1.8rem,7.4vw,2.35rem)}
   .cake-wrap{width:min(72vw,310px);margin-top:2px}
   .wish-controls{margin-top:4px;gap:8px}
@@ -974,7 +1034,29 @@ body.no-webgl .hero-fallback{display:block}
     </footer>
   </section>
 
-  <!-- ══════════ 第五幕 · 许愿 ══════════ -->
+  <!-- ══════════ 第五幕 · 12.26 见面 ══════════ -->
+  <section class="scene scene-meeting" id="scene-meeting" data-scene="meeting" aria-label="12.26 见面" hidden>
+    <header class="scene-head center">
+      <p class="chapter-tag"><span data-bind="meeting.act"></span><span data-bind="meeting.name"></span></p>
+      <h2 class="scene-title" data-bind="meeting.heading"></h2>
+      <p class="scene-sub" data-bind="meeting.sub"></p>
+    </header>
+    <div class="meeting-stage">
+      <figure class="polaroid">
+        <div class="polaroid-photo" aria-hidden="true">
+          <span class="polaroid-mark">✦</span>
+          <span class="polaroid-note" data-bind="meeting.photoNote"></span>
+        </div>
+        <figcaption class="polaroid-cap" data-bind="meeting.photoCap"></figcaption>
+      </figure>
+      <div class="meeting-lines" id="meetingLines"></div>
+    </div>
+    <footer class="scene-foot">
+      <button class="btn btn-gold" id="meetingNextBtn" type="button"><span data-bind="meeting.nextCta"></span></button>
+    </footer>
+  </section>
+
+  <!-- ══════════ 第六幕 · 许愿 ══════════ -->
   <section class="scene scene-wish" id="scene-wish" data-scene="wish" aria-label="许愿" hidden>
     <div class="wish-intro" id="wishIntro">
       <header class="scene-head center">
@@ -1108,7 +1190,7 @@ body.no-webgl .hero-fallback{display:block}
     </div>
   </section>
 
-  <!-- ══════════ 第六幕 · 信 ══════════ -->
+  <!-- ══════════ 第七幕 · 信 ══════════ -->
   <section class="scene scene-letter" id="scene-letter" data-scene="letter" aria-label="信" hidden>
     <div class="letter-head" id="letterHead">
       <header class="scene-head center">
@@ -1149,7 +1231,7 @@ body.no-webgl .hero-fallback{display:block}
     </div>
   </section>
 
-  <!-- ══════════ 第七幕 · 跨年 ══════════ -->
+  <!-- ══════════ 第八幕 · 跨年 ══════════ -->
   <section class="scene scene-finale" id="scene-finale" data-scene="finale" aria-label="跨年" hidden>
     <div class="finale-countdown" id="finaleCountdown" aria-hidden="true">
       <p class="fc-label" data-bind="finale.countdownLabel"></p>
@@ -1945,15 +2027,15 @@ body.no-webgl .hero-fallback{display:block}
   }
 
   /* ───────── 场景管理 ───────── */
-  const SCENE_ORDER = ["cover", "stars", "fortune", "tarot", "wish", "letter", "finale"];
+  const SCENE_ORDER = ["cover", "stars", "fortune", "tarot", "meeting", "wish", "letter", "finale"];
   const SCENE_META = {
     cover: { name: "封面" }, stars: { name: "星图" }, fortune: { name: "星签" }, tarot: { name: "塔罗" },
-    wish: { name: "许愿" }, letter: { name: "信" }, finale: { name: "跨年" }
+    meeting: { name: "见面" }, wish: { name: "许愿" }, letter: { name: "信" }, finale: { name: "跨年" }
   };
   let currentScene = "cover";
   const sceneEls = {
     cover: $("#scene-cover"), stars: $("#scene-stars"), fortune: $("#scene-fortune"), tarot: $("#scene-tarot"),
-    wish: $("#scene-wish"), letter: $("#scene-letter"), finale: $("#scene-finale")
+    meeting: $("#scene-meeting"), wish: $("#scene-wish"), letter: $("#scene-letter"), finale: $("#scene-finale")
   };
   const chapterName = $("#chapterName");
   const chapterNow = $("#chapterNow");
@@ -1992,6 +2074,7 @@ body.no-webgl .hero-fallback{display:block}
       else if (name === "stars") glAPI.setMode("dust");
       else if (name === "fortune") glAPI.setMode("dust");
       else if (name === "tarot") glAPI.setMode("dust");
+      else if (name === "meeting") glAPI.setMode("dustDim");
       else if (name === "wish") glAPI.setMode(wishState.done ? "hbd" : "dustDim");
       else if (name === "letter") glAPI.setMode("dustDim");
       else if (name === "finale") { glAPI.setMode("dust"); }
@@ -2404,11 +2487,25 @@ body.no-webgl .hero-fallback{display:block}
     }
 
     againBtn.addEventListener("click", resetTarot);
-    nextBtn.addEventListener("click", () => showScene("wish"));
+    nextBtn.addEventListener("click", () => showScene("meeting"));
     resetTarot();
   }
 
-  /* ───────── 第五幕：许愿与吹蜡烛 ───────── */
+  /* ───────── 第五幕：12.26 见面 ───────── */
+  function initMeeting() {
+    const scene = sceneEls.meeting;
+    if (!scene) return;
+    const box = $("#meetingLines");
+    (cfg.meeting.paragraphs || []).forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = interpolate(text);
+      box.appendChild(p);
+    });
+    const nextBtn = $("#meetingNextBtn");
+    if (nextBtn) nextBtn.addEventListener("click", () => showScene("wish"));
+  }
+
+  /* ───────── 第六幕：许愿与吹蜡烛 ───────── */
   function initWish() {
     const scene = sceneEls.wish;
     const intro = $("#wishIntro");
@@ -2529,7 +2626,7 @@ body.no-webgl .hero-fallback{display:block}
     if (wishNextBtn) wishNextBtn.addEventListener("click", () => showScene("letter"));
   }
 
-  /* ───────── 第四幕：信 ───────── */
+  /* ───────── 第七幕：信 ───────── */
   function initLetter() {
     const body = $("#letterBody");
     (cfg.letter.paragraphs || []).forEach((text) => {
@@ -2592,7 +2689,7 @@ body.no-webgl .hero-fallback{display:block}
     if (midnightBtn) midnightBtn.addEventListener("click", () => showScene("finale"));
   }
 
-  /* ───────── 第六幕：倒计时与零点 ───────── */
+  /* ───────── 第八幕：倒计时与零点 ───────── */
   function startFinale() {
     const countdown = $("#finaleCountdown");
     const content = $("#finaleContent");
@@ -2667,6 +2764,7 @@ body.no-webgl .hero-fallback{display:block}
   initStars();
   initFortune();
   initTarot();
+  initMeeting();
   initWish();
   initLetter();
   initFinale();
